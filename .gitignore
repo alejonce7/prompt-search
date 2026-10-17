@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+*.log
+report/*.aux
+report/*.log
+report/*.out
+report/*.synctex.gz

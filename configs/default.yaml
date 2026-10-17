@@ -1,0 +1,8 @@
+# Tamaños de cada categoría: rol, estrategia, formato, verificacion, recordatorio.
+# 4*6*8*5*4 = 3840. PENDIENTE: confirmar con el profesor si |C| = 144 o 3840.
+category_sizes: [4, 6, 8, 5, 4]
+n_instances: 150        # n del enunciado
+n0: 2                   # muestra inicial de Successive Halving
+budget_B: null          # PENDIENTE: definir y justificar B (ej. 10% del costo exhaustivo)
+noise_p: 0.05           # probabilidad de fallo aleatorio del oráculo simulado
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
