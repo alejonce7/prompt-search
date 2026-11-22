@@ -153,6 +153,35 @@ class Simulator:
         aciertos = sum(1 for i in range(self.n) if self.passes_clean(cfg, i))
         return aciertos / self.n
 
+    def _reachable_from(self, start: int) -> frozenset[int]:
+        """Reglas que podrían cubrir las categorías ``start..d-1`` (cualquier opción)."""
+        u: frozenset[int] = frozenset()
+        for c in range(start, self.space.d):
+            for reglas in self.cover[c]:
+                u |= reglas
+        return u
+
+    def upper_bound(self, partial: Config, n: int) -> float:
+        """Cota superior optimista de la precisión bajo el prefijo ``partial``.
+
+        Reglas garantizadas por el prefijo más las *potencialmente* alcanzables
+        por las categorías restantes. Una instancia solo puede llegar a pasar si
+        su conjunto requerido cabe en esa unión optimista. La cota es admisible:
+        toda hoja real cubre un subconjunto de lo potencial, luego nunca pasa más
+        instancias que las que esta cota cuenta.
+
+        No consume presupuesto (es estructura del problema, no una consulta).
+        """
+        if n <= 0:
+            return 0.0
+        n = min(n, self.n)
+        garantizado: frozenset[int] = frozenset()
+        for c, o in enumerate(partial):
+            garantizado |= self.cover[c][o]
+        potencial = garantizado | self._reachable_from(len(partial))
+        posibles = sum(1 for i in range(n) if self.required[i] <= potencial)
+        return posibles / n
+
     def optimum(self) -> tuple[Config, float]:
         """Devuelve ``(best_config, opt_acc)`` por barrido exhaustivo sin ruido.
 
