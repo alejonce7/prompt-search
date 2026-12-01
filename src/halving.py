@@ -48,9 +48,13 @@ from .result import Result
 from .space import Config, Space
 
 
-def _n_r(r: int, n0: int, n: int) -> int:
+def instances_at_round(r: int, n0: int, n: int) -> int:
     """Instancias usadas en la ronda ``r``: ``min(n0 * 2**r, n)``."""
     return min(n0 * (2**r), n)
+
+
+# Alias interno histórico (se mantiene para no tocar el resto del módulo).
+_n_r = instances_at_round
 
 
 def queries_formula(c_size: int, n: int, n0: int) -> int:
