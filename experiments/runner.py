@@ -19,6 +19,7 @@ from src.counters import BudgetExceeded, QueryCounter
 from src.halving import run as run_halving
 from src.result import Result
 from src.simulator import Simulator
+from src.simulator_dano import DamageSimulator
 from src.space import Space
 from src.ucb import run as run_ucb
 
@@ -80,6 +81,12 @@ ALGORITHMS: dict[str, AlgoRunner] = {
 }
 
 
+SIMULADORES: dict[str, type[Simulator]] = {
+    "dano": DamageSimulator,
+    "cobertura": Simulator,
+}
+
+
 @dataclass(frozen=True)
 class RunConfig:
     """Parámetros de una sola ejecución del experimento."""
@@ -90,6 +97,9 @@ class RunConfig:
     seed: int
     budget: int | None
     noise_p: float = 0.05
+    # "dano" imita al oráculo real (una opción limpia por ranura, las demás
+    # rompen restricciones); "cobertura" es el simulador original.
+    modelo: str = "dano"
 
 
 def run_one(cfg: RunConfig) -> dict[str, object]:
@@ -110,7 +120,9 @@ def run_one(cfg: RunConfig) -> dict[str, object]:
     rng_sim, rng_algo = base.spawn(2)
 
     counter = QueryCounter(budget=cfg.budget)
-    sim = Simulator(
+    if cfg.modelo not in SIMULADORES:
+        raise ValueError(f"Modelo de simulador desconocido: {cfg.modelo}")
+    sim = SIMULADORES[cfg.modelo](
         space=space,
         n=cfg.n,
         rng=rng_sim,

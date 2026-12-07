@@ -100,25 +100,23 @@ def run(
         # Fase UCB1: elegir el brazo de mayor índice mientras quede B e instancias.
         while presupuesto_restante > 0:
             # Candidatos: brazos con instancias frescas disponibles.
-            disponibles = [i for i in range(m) if _hay_instancias(i)]
-            if not disponibles:
+            disponibles = siguiente < n
+            if not disponibles.any():
                 break
 
-            # Índice UCB1. Un brazo sin tiradas (no arrancado por falta de B al
-            # inicio) tiene prioridad infinita para explorarse primero.
+            # Índice UCB1, vectorizado sobre todos los brazos (numpy en vez de un
+            # bucle de Python por brazo). Un brazo sin tiradas (no arrancado por
+            # falta de B al inicio) tiene prioridad infinita.
             ln_t = math.log(total) if total > 0 else 0.0
-            mejor_i = -1
-            mejor_indice = -math.inf
-            mejor_desempate = -1.0
-            for i in disponibles:
-                if tiradas[i] == 0:
-                    indice = math.inf
-                else:
-                    media = sumas[i] / tiradas[i]
-                    indice = media + c * math.sqrt(ln_t / tiradas[i])
-                desempate = float(rng.random())
-                if indice > mejor_indice or (indice == mejor_indice and desempate > mejor_desempate):
-                    mejor_indice, mejor_desempate, mejor_i = indice, desempate, i
+            s = np.maximum(tiradas, 1)
+            indice = np.where(tiradas == 0, np.inf, sumas / s + c * np.sqrt(ln_t / s))
+            indice = np.where(disponibles, indice, -np.inf)
+            # Desempate uniforme al azar entre los brazos de índice máximo.
+            empatados = np.flatnonzero(indice == indice.max())
+            if len(empatados) > 1:
+                mejor_i = int(empatados[rng.integers(len(empatados))])
+            else:
+                mejor_i = int(empatados[0])
 
             _tirar(mejor_i)
             presupuesto_restante -= 1
