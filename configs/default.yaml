@@ -1,8 +1,11 @@
-# Tamaños de cada categoría: rol, estrategia, formato, verificacion, recordatorio.
-# 4*6*8*5*4 = 3840. PENDIENTE: confirmar con el profesor si |C| = 144 o 3840.
-category_sizes: [4, 6, 8, 5, 4]
-n_instances: 150        # n del enunciado
+# Parámetros del problema REAL (repo del curso ADA-2026-2-GP01, oraculo.py).
+# 5 ranuras (rol, estrategia, formato, estilo, cierre) con 8 opciones cada una:
+# |C| = 8^5 = 32768 (98304 si se incluye la temperatura 0.0 / 0.3 / 0.7).
+category_sizes: [8, 8, 8, 8, 8]
+n_instances: 100        # instancias de búsqueda (datos_visibles.json, split "busqueda")
+n_validation: 87        # instancias de validación (split "validacion")
 n0: 2                   # muestra inicial de Successive Halving
-budget_B: 57600         # 10% del costo exhaustivo |C|*n = 3840*150 = 576000. PENDIENTE: confirmar con el profesor.
+budget_B: 327680        # 10% del costo exhaustivo |C|*n = 32768*100. PENDIENTE: confirmar con el profesor.
 noise_p: 0.05           # probabilidad de fallo aleatorio del oráculo simulado
+modelo: dano            # simulador: "dano" (imita el oráculo real) o "cobertura" (el original)
 seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]

@@ -1,7 +1,12 @@
 """Espacio de configuraciones C = producto cartesiano de las categorías.
 
 Una configuración es una tupla de índices de opción, una por categoría,
-p. ej. (2, 0, 5, 1, 3). Con tamaños (4, 6, 8, 5, 4), |C| = 3840.
+p. ej. (2, 0, 5, 1, 3).
+
+El problema real (repo del curso, ``oraculo.py``) tiene 5 ranuras de 8 opciones:
+``REAL_SIZES = (8, 8, 8, 8, 8)``, |C| = 8^5 = 32768 (x3 si se incluye la
+temperatura). Los tamaños (4, 6, 8, 5, 4), |C| = 3840, eran el supuesto inicial
+del enunciado y se conservan en algunas pruebas.
 """
 from __future__ import annotations
 
@@ -10,7 +15,11 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from itertools import product
 
-CATEGORY_NAMES = ("rol", "estrategia", "formato", "verificacion", "recordatorio")
+# Orden de las ranuras del oráculo real (``oraculo.RANURAS``).
+CATEGORY_NAMES = ("rol", "estrategia", "formato", "estilo", "cierre")
+
+# Tamaños reales: 8 opciones por ranura, una sola "limpia" en cada una.
+REAL_SIZES: tuple[int, ...] = (8, 8, 8, 8, 8)
 
 Config = tuple[int, ...]
 
