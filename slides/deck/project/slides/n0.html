@@ -1,0 +1,21 @@
+<section id="n0" class="alt">
+<p class="eyebrow">TAMAÑO REAL · |C| = 32 768</p>
+<h2>Coordenadas: más instancias por paso, menos error</h2>
+<div class="row">
+<div class="col grow">
+<img class="fig-half" src="/_blob/2e4887c5d09f4ad6a49289d6357f37a2" alt="Regret y consultas del descenso de coordenadas contra n₀ en el tamaño real. Al subir n₀ de 5 a 100 las consultas suben de 237 a 7 975 y el regret baja de 0,39 a 0,04.">
+</div>
+<div class="col" style="flex:0.7">
+<table>
+<tr><th>n₀</th><th>consultas</th><th>regret</th></tr>
+<tr><td>5</td><td>237</td><td>0,388</td></tr>
+<tr><td>10</td><td>568</td><td>0,340</td></tr>
+<tr><td>25</td><td>1 521</td><td>0,271</td></tr>
+<tr><td>50</td><td>3 798</td><td>0,158</td></tr>
+<tr><td><b>100</b></td><td><b>7 975</b></td><td><b>0,038</b></td></tr>
+</table>
+</div>
+</div>
+<p class="small">Con n₀ = 100 se gasta el 0,24 % de la fuerza bruta (3 276 800) y se queda a 4 puntos del óptimo. Es la configuración que llevamos a Colab.</p>
+<aside>20 semillas con ruido 0,05. Con n₀ pequeño el paso de mejora se pierde entre el ruido y en las mesetas del todo-o-nada.</aside>
+</section>

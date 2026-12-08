@@ -1,0 +1,25 @@
+<section id="reparto" class="alt">
+<p class="eyebrow">ALGORITMO 4 Y VARIANTE</p>
+<h2>Tres formas de gastar el mismo presupuesto B</h2>
+<div class="row grow">
+<div class="card">
+<h3>Uniforme</h3>
+<p class="step">m = ⌊B / |C|⌋ instancias para cada configuración.</p>
+<p class="formula" style="font-size:32px">T = |C| · m ∈ O(|C| · m)</p>
+<p class="small">Con m pequeño, muchas buenas marcan 0,0 por puro ruido.</p>
+</div>
+<div class="card">
+<h3>Adaptativo</h3>
+<p class="step">Successive Halving que se detiene cuando la siguiente ronda no cabe en B.</p>
+<p class="formula" style="font-size:32px">T = rondas completas ≤ B</p>
+<p class="small">Gasta en las que sobreviven.</p>
+</div>
+<div class="card">
+<h3>UCB1 (bandidos)</h3>
+<p class="step">Tira el brazo de mayor media + c·√(ln t / sⱼ).</p>
+<p class="formula" style="font-size:32px">T = min(B, |C| · n) consultas</p>
+<p class="small">Pero la CPU hace O(B · |C|): cada tirada recorre los |C| brazos.</p>
+</div>
+</div>
+<aside>La garantía clásica de UCB1 (Auer y otros, 2002) es sobre el regret acumulado durante la búsqueda, no sobre elegir la mejor al final, así que no la presentamos como cota de nuestro objetivo. El costo de CPU de UCB1 se ve en la gráfica de tiempo.</aside>
+</section>

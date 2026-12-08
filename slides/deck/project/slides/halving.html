@@ -1,0 +1,23 @@
+<section id="halving" class="alt">
+<p class="eyebrow">ALGORITMO 2 · DIVIDE Y VENCERÁS</p>
+<h2>Successive Halving: cada ronda cuesta |C| · n₀</h2>
+<div class="row">
+<div class="col">
+<p class="step">Ronda r: quedan |C|/2ʳ candidatos, cada uno con n₀·2ʳ instancias; se descarta la peor mitad.</p>
+<p class="formula" style="font-size:34px">T = Σ_{r=0}^{log₂|C|−1} (|C|/2ʳ)·(n₀·2ʳ) = |C| · n₀ · log₂|C|</p>
+<p class="step">O(|C| log |C|), <b>independiente de n</b> mientras n₀·2ʳ ≤ n.</p>
+<p class="note">El enunciado pide 3840·2·log₂3840 = 91 444, pero log₂3840 ≈ 11,9 no es entero: con 12 rondas el costo exacto es 93 696.</p>
+</div>
+<div class="col" style="flex:0.75">
+<div class="card">
+<p class="big">983 040</p>
+<p class="label">fórmula sin tope (|C| = 2¹⁵, n₀ = 2, 15 rondas)</p>
+</div>
+<div class="card">
+<p class="big">247 808</p>
+<p class="label">con tope n = 100 y caché: lo que el contador mide, exacto</p>
+</div>
+</div>
+</div>
+<aside>Con caché, un sobreviviente solo añade n_r − n_{r−1} instancias nuevas. Garantía conocida (Karnin, Koren y Somekh, 2013): la probabilidad de no elegir la mejor cae exponencialmente con el presupuesto, pero empeora cuando muchas configuraciones tienen precisiones parecidas.</aside>
+</section>

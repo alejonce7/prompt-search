@@ -1,0 +1,24 @@
+<section id="exacto" class="alt">
+<p class="eyebrow">ALGORITMO 1 · EXACTO</p>
+<h2>Backtracking: el peor caso cuesta |C| · n</h2>
+<div class="row">
+<div class="col">
+<p class="step"><b>1.</b> El árbol fija una ranura por nivel: tiene <b>∏ kᵢ = |C| hojas</b>.</p>
+<p class="step"><b>2.</b> En cada hoja, el ciclo sobre I hace <b>exactamente n consultas</b>.</p>
+<p class="step"><b>3.</b> Los nodos internos solo calculan la cota: <b>0 consultas</b>.</p>
+<p class="step"><b>4.</b> Sin poda se visitan todas las hojas:</p>
+<p class="formula">T(|C|, n) = Σ_hojas n = |C| · n ∈ Θ(|C| · n)</p>
+</div>
+<div class="col" style="flex:0.7">
+<div class="card">
+<p class="big">3 276 800</p>
+<p class="label">consultas en el tamaño real (32 768 × 100): meses de GPU</p>
+</div>
+<div class="card">
+<p class="big">Lineal en |C|</p>
+<p class="label">pero |C| = k^d es exponencial en el número de ranuras d</p>
+</div>
+</div>
+</div>
+<aside>Con los nodos internos: hay (k^d − k)/(k − 1) ≤ |C| de ellos, 4 680 en el tamaño real, y cada cota recorre las n instancias con operaciones O(d). El trabajo total es O(|C|·n·d), que con d fijo es Θ(|C|·n).</aside>
+</section>

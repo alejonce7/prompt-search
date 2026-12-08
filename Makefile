@@ -10,10 +10,10 @@ lint:
 	ruff check src tests experiments
 
 experiments:
-	@echo "TODO: python -m experiments.run_all --config configs/default.yaml"
+	python -m experiments.run_all
 
 plots:
-	@echo "TODO: python -m experiments.make_plots"
+	python -m experiments.plots
 
 clean:
 	rm -rf .pytest_cache **/__pycache__

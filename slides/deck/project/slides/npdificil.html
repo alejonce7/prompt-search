@@ -1,0 +1,20 @@
+<section id="npdificil" class="dark">
+<p class="eyebrow">DIFICULTAD</p>
+<h2>Reducción desde Cobertura Máxima</h2>
+<div class="row">
+<div class="col">
+<h3>Construcción (polinomial)</h3>
+<p class="step">Dado (U, S = {S₁…S_m}, k):</p>
+<p class="step">• <b>d = k</b> ranuras, cada una con las m opciones “elegir Sⱼ”</p>
+<p class="step">• una instancia por elemento <b>u ∈ U</b> (n = |U|)</p>
+<p class="step">• O(c, u) = 1 si y solo si u ∈ S_c₁ ∪ … ∪ S_c_k</p>
+</div>
+<div class="col">
+<h3>Por qué funciona</h3>
+<p class="step">Acc(c) = |⋃ S_cℓ| / |U|: maximizar la precisión <b>es</b> maximizar los elementos cubiertos. Repetir un subconjunto no agranda la unión.</p>
+<p class="step">Cobertura Máxima es NP-difícil y no se aproxima mejor que <b>1 − 1/e</b> (Feige, 1998), y la reducción conserva el objetivo.</p>
+</div>
+</div>
+<p class="small" style="color:#C9D6EA">Ojo: con d = 5 fijo, |C| = k⁵ es polinomial. La dificultad aparece cuando d es parte de la entrada.</p>
+<aside>La prueba tests/test_reduction.py verifica en casos pequeños que el óptimo del problema de prompts coincide con la cobertura óptima. Lo que hace inviable el caso real no es la teoría de la complejidad, sino la constante: cada consulta es una generación en GPU.</aside>
+</section>

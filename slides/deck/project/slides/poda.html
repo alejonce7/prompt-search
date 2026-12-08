@@ -1,0 +1,14 @@
+<section id="poda">
+<p class="eyebrow">ALGORITMO 1 · LA COTA</p>
+<h2>Una cota admisible poda sin perder el óptimo</h2>
+<div class="row">
+<div class="col" style="flex:0.75">
+<p class="step">Con un prefijo fijo, las ranuras que faltan pueden tomar su opción limpia, que no rompe nada. Entonces:</p>
+<p class="formula" style="font-size:32px">U(prefijo) = fracción de instancias que el prefijo todavía no rompe</p>
+<p class="step">Nunca subestima, y solo se poda si U ≤ mejor: <b>el resultado es el de la fuerza bruta</b>.</p>
+<p class="step">Con |C| = 8 192: <b>990</b> consultas contra <b>819 200</b> del peor caso.</p>
+</div>
+<img class="fig-half" src="/_blob/8361bdf3c531173d5d140e2b2db10ab8" alt="Gráfica en escala logarítmica de consultas contra |C| para el backtracking: el peor caso |C|·n sube de 51 200 a 819 200, y con poda se queda entre 680 y 990 consultas, podando del 62 al 76 % de los nodos visitados.">
+</div>
+<aside>La poda depende de la instancia: el peor caso sigue siendo |C|·n, por ejemplo si no hubiera información estructural y la cota fuera siempre 1. En nuestro modelo el daño es monótono, por eso poda tanto. Hay una prueba que compara contra la fuerza bruta.</aside>
+</section>

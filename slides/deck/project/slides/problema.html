@@ -1,0 +1,20 @@
+<section id="problema">
+<p class="eyebrow">EL PROBLEMA</p>
+<h2>Cada prueba de un prompt es una generación en la GPU</h2>
+<div class="row grow">
+<div class="card in" style="--i:1">
+<p class="big">5 × 8</p>
+<p class="label">ranuras de instrucción (rol, estrategia, formato, estilo, cierre) con 8 opciones cada una</p>
+</div>
+<div class="card in" style="--i:2">
+<p class="big">32 768</p>
+<p class="label">configuraciones posibles: |C| = 8⁵ (98 304 con 3 temperaturas)</p>
+</div>
+<div class="card in" style="--i:3">
+<p class="big">Todo o nada</p>
+<p class="label">una instancia trae 2 o 3 restricciones; falla una y vale 0</p>
+</div>
+</div>
+<p class="lead">En cada ranura hay <b>una sola opción limpia</b>; las otras imponen prefijos, largo, viñetas o mayúsculas que rompen restricciones del verificador.</p>
+<aside>Las instancias vienen del repositorio del curso: 100 de búsqueda y 87 de validación. Probarlas todas con todas las configuraciones serían 3,3 millones de generaciones. La pregunta del proyecto es cuántas consultas necesitamos para encontrar una buena configuración.</aside>
+</section>

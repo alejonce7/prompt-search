@@ -1,0 +1,19 @@
+<section id="coordenadas">
+<p class="eyebrow">ALGORITMO 3 · BÚSQUEDA LOCAL</p>
+<h2>Descenso de coordenadas: barato, pero miope</h2>
+<div class="row">
+<div class="col">
+<p class="step">Fija 4 ranuras, prueba las kᵢ − 1 opciones nuevas de la quinta con n₀ instancias, se queda con la mejor y pasa a la siguiente. Repite I barridos.</p>
+<p class="formula" style="font-size:34px">T = n₀ · (1 + I · Σ (kᵢ − 1)) ∈ O(I · d · k_max · n₀)</p>
+<p class="step"><b>No depende de |C|.</b> Real: Σ(kᵢ − 1) = 35; con n₀ = 100 e I = 2, a lo sumo <b>7 100</b> consultas (0,2 % de la fuerza bruta).</p>
+</div>
+<div class="col" style="flex:0.8">
+<div class="card">
+<p class="tag warm">Riesgo: mesetas</p>
+<p class="step">Si una instancia la rompen <b>dos</b> ranuras, arreglar una sola no sube nada: con todo-o-nada el paso no se ve.</p>
+<p class="step">La prueba <b>test_meseta_del_todo_o_nada</b> lo construye: 0 % de precisión con un óptimo de 100 %.</p>
+</div>
+</div>
+</div>
+<aside>No conocemos una razón de aproximación constante para este método. Es lo único que cabe en una sesión de Colab, por eso es lo que corrimos con el LLM real.</aside>
+</section>

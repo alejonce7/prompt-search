@@ -26,6 +26,7 @@ from src.ucb import run as run_ucb
 # Esquema del CSV (sección 8). El orden de las columnas es el del archivo.
 CSV_FIELDS: tuple[str, ...] = (
     "algorithm",
+    "params",
     "seed",
     "n",
     "C_size",
@@ -51,12 +52,29 @@ def _r_backtracking(space, oracle, n, counter, rng, budget):
     return run_backtracking(space, oracle, n, counter, rng)
 
 
+class _SinCota:
+    """Oculta ``upper_bound`` del oráculo: el backtracking no puede podar.
+
+    Sirve para medir el PEOR caso del Algoritmo 1, ``T = |C| * n`` consultas.
+    """
+
+    def __init__(self, oracle):
+        self._oracle = oracle
+
+    def evaluate(self, cfg, instance):
+        return self._oracle.evaluate(cfg, instance)
+
+
+def _r_backtracking_sin_poda(space, oracle, n, counter, rng, budget):
+    return run_backtracking(space, _SinCota(oracle), n, counter, rng)
+
+
 def _r_halving(space, oracle, n, counter, rng, budget):
     return run_halving(space, oracle, n, counter, rng, n0=2)
 
 
-def _r_coordinate(space, oracle, n, counter, rng, budget):
-    return run_coordinate(space, oracle, n, counter, rng, n0=5, max_iters=10)
+def _r_coordinate(space, oracle, n, counter, rng, budget, n0=5):
+    return run_coordinate(space, oracle, n, counter, rng, n0=n0, max_iters=10)
 
 
 def _r_uniform(space, oracle, n, counter, rng, budget):
@@ -73,6 +91,7 @@ def _r_ucb(space, oracle, n, counter, rng, budget):
 
 ALGORITHMS: dict[str, AlgoRunner] = {
     "backtracking": _r_backtracking,
+    "backtracking_sin_poda": _r_backtracking_sin_poda,
     "halving": _r_halving,
     "coordinate": _r_coordinate,
     "uniform": _r_uniform,
@@ -100,6 +119,8 @@ class RunConfig:
     # "dano" imita al oráculo real (una opción limpia por ranura, las demás
     # rompen restricciones); "cobertura" es el simulador original.
     modelo: str = "dano"
+    # Parámetros extra del algoritmo, p. ej. (("n0", 25),) para coordenadas.
+    params: tuple[tuple[str, object], ...] = ()
 
 
 def run_one(cfg: RunConfig) -> dict[str, object]:
@@ -134,7 +155,7 @@ def run_one(cfg: RunConfig) -> dict[str, object]:
     runner = ALGORITHMS[cfg.algorithm]
     budget_val = cfg.budget if cfg.budget is not None else space.size * cfg.n
     try:
-        res = runner(space, sim, cfg.n, counter, rng_algo, budget_val)
+        res = runner(space, sim, cfg.n, counter, rng_algo, budget_val, **dict(cfg.params))
         best_config = res.best_config
         nodes_visited = res.nodes_visited
         nodes_pruned = res.nodes_pruned
@@ -156,6 +177,7 @@ def run_one(cfg: RunConfig) -> dict[str, object]:
 
     return {
         "algorithm": cfg.algorithm,
+        "params": ";".join(f"{k}={v}" for k, v in cfg.params),
         "seed": cfg.seed,
         "n": cfg.n,
         "C_size": space.size,

@@ -66,6 +66,7 @@ class OraculoReal:
         # (cfg, i) -> (pasó, familia violada o None)
         self._resultados: dict[tuple[Config, int], tuple[bool, str | None]] = {}
         self._contados: set[tuple[Config, int]] = set()
+        self._orden: list[Config] = []  # configs en el orden en que se probaron
 
     @property
     def n(self) -> int:
@@ -93,6 +94,9 @@ class OraculoReal:
         if not 0 <= instance < self.n:
             raise ValueError(f"Instancia fuera de rango: {instance}")
         clave = (tuple(cfg), instance)
+        if not self._orden or self._orden[-1] != clave[0]:
+            if clave[0] not in self._orden:
+                self._orden.append(clave[0])
         if clave not in self._contados:
             self.counter.tick()
             self._contados.add(clave)
@@ -104,3 +108,14 @@ class OraculoReal:
         """Familia que tumbó la instancia (de las trazas), si ya se evaluó. No consulta."""
         res = self._resultados.get((tuple(cfg), instance))
         return None if res is None else res[1]
+
+    def historial(self, n_eval: int) -> list[float]:
+        """Precisión de cada config probada (en orden) sobre sus primeras ``n_eval``
+        instancias ya evaluadas. Sirve para ``ayudas.curva(historial)``. No consulta."""
+        out = []
+        for cfg in self._orden:
+            oks = [self._resultados[(cfg, i)][0] for i in range(min(n_eval, self.n))
+                   if (cfg, i) in self._resultados]
+            if oks:
+                out.append(sum(oks) / len(oks))
+        return out
