@@ -1,0 +1,22 @@
+<section id="formalizacion">
+<p class="eyebrow">FORMALIZACIÓN</p>
+<h2>Qué crece, qué entra, qué sale</h2>
+<div class="row">
+<div class="col">
+<h3>Tamaño de la entrada</h3>
+<p class="step"><b>|C| = ∏ kᵢ</b>, las configuraciones (d = 5, kᵢ = 8)</p>
+<p class="step"><b>n</b>, las instancias de búsqueda (n = 100)</p>
+<h3 style="margin-top:16px">Operación básica</h3>
+<p class="step">Una <b>consulta</b>: un par (configuración, instancia) evaluado por primera vez. Las repetidas salen del caché y no cuentan.</p>
+</div>
+<div class="col">
+<h3>Entrada</h3>
+<p class="step">k₁…k_d, instancias I, oráculo O(c, i) ∈ {0, 1} y presupuesto B</p>
+<h3>Salida</h3>
+<p class="step">c* ∈ C y cuántas consultas mⱼ recibió cada cⱼ</p>
+<h3>Objetivo</h3>
+<p class="formula" style="font-size:36px">max Acc(c*) = (1/n) Σᵢ O(c*, i)  sujeto a  Σⱼ mⱼ ≤ B</p>
+</div>
+</div>
+<aside>La consulta domina todo lo demás: cada una son segundos de GPU, así que T se cuenta en consultas. Cuando el trabajo de CPU deja de ser despreciable, como en UCB1, lo decimos aparte.</aside>
+</section>

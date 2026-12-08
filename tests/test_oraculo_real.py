@@ -91,3 +91,11 @@ def test_meseta_del_todo_o_nada_atrapa_a_coordenadas():
                          rng=np.random.default_rng(0), n0=10, max_iters=3,
                          start=(1, 0, 3, 0, 0))
     assert res.best_acc == 0.0
+
+
+def test_historial_en_orden_de_prueba():
+    o = OraculoReal(OraculoFalso(), INSTANCIAS, QueryCounter(), bloque=10)
+    for cfg in [(5, 0, 0, 0, 0), (1, 0, 0, 0, 0), (5, 0, 0, 0, 0)]:
+        for i in range(10):
+            o.evaluate(cfg, i)
+    assert o.historial(10) == [1.0, 0.0]

@@ -1,0 +1,14 @@
+<section id="tiempo" class="alt">
+<p class="eyebrow">VALIDACIÓN EXPERIMENTAL · TIEMPO</p>
+<h2>El tiempo sigue a T, salvo UCB1, que sigue a B·|C|</h2>
+<div class="row">
+<div class="col grow">
+<img class="fig-half" src="/_blob/c9f367ddbbfeca7d6817a91e48dc0ab2" alt="Tiempo de pared contra |C| en escala log-log para los siete algoritmos con n = 100. Todos crecen con pendiente cercana a 1 excepto UCB1, cuya pendiente es mayor y llega a 5,2 segundos en |C| = 8 192.">
+</div>
+<div class="col grow">
+<img class="fig-half" src="/_blob/231f8c9c95fee4cacd39fc75d3400412" alt="Razón tiempo sobre T por algoritmo y tamaño de |C|. Las razones se mantienen casi constantes entre 2 y 4,6 microsegundos por consulta.">
+</div>
+</div>
+<p class="small">tiempo / T queda en <b>2 – 4,6 µs por consulta</b> en todos los tamaños: la constante oculta en la O. Para UCB1 ajustamos t ≈ c₁·B + c₂·B·|C|: cada tirada recorre los |C| brazos.</p>
+<aside>Con el LLM real esta constante pasa de microsegundos a cerca de un segundo por consulta en una T4. Por eso lo que importa para el curso es contar consultas, no segundos de CPU.</aside>
+</section>

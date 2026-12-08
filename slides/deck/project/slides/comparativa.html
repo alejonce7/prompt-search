@@ -1,0 +1,16 @@
+<section id="comparativa" class="alt">
+<p class="eyebrow">COMPARATIVA · TAMAÑO REAL</p>
+<h2>|C| = 32 768, n = 100: qué cuesta y qué tan cerca queda</h2>
+<table>
+<tr><th>Algoritmo</th><th>T (peor caso)</th><th>consultas</th><th>% fuerza bruta</th><th>CPU (s)</th><th>regret</th></tr>
+<tr><td>Backtracking sin poda</td><td>|C| · n</td><td>3 276 800</td><td>100 %</td><td>10,5</td><td>0</td></tr>
+<tr><td>Backtracking con poda</td><td>|C| · n</td><td>1 480</td><td>0,05 %</td><td>0,01</td><td><b>0</b></td></tr>
+<tr><td>Successive Halving</td><td>|C| · n₀ · log₂|C|</td><td>247 808</td><td>7,6 %</td><td>1,3</td><td>0,004</td></tr>
+<tr><td>Reparto adaptativo</td><td>≤ B</td><td>247 808</td><td>7,6 %</td><td>1,4</td><td>0,004</td></tr>
+<tr><td>UCB1</td><td>min(B, |C|n)</td><td>327 680</td><td>10 %</td><td>200,5</td><td>0,150</td></tr>
+<tr><td>Reparto uniforme</td><td>|C| · ⌊B/|C|⌋</td><td>327 680</td><td>10 %</td><td>0,9</td><td>0,218</td></tr>
+<tr><td>Coordenadas (n₀ = 5)</td><td>n₀(1 + I·Σ(kᵢ−1))</td><td>201</td><td>0,006 %</td><td>0,001</td><td>0,380</td></tr>
+</table>
+<p class="small">Simulador de daño, sin ruido, B = 10 % de |C|·n, 5 semillas (sin poda: 1).</p>
+<aside>La poda solo funciona porque el simulador tiene una cota buena. Con el LLM real, a ~1 s por generación, halving serían unas 69 horas y coordenadas con n₀ = 100 unas 2: por eso coordenadas es lo que corrimos en Colab.</aside>
+</section>

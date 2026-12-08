@@ -1,0 +1,22 @@
+<section id="calidad">
+<p class="eyebrow">VALIDACIÓN EXPERIMENTAL · CALIDAD</p>
+<h2>Cuánto pierde cada uno frente al óptimo</h2>
+<div class="row">
+<div class="col grow">
+<img class="fig-half" src="/_blob/a3a7561ed245aa0aef0c22b8ef3e2028" alt="Regret medio contra |C| para los siete algoritmos. El backtracking con y sin poda está en cero; halving y el adaptativo cerca de 0,01 a 0,02; UCB1 cerca de 0,08; el reparto uniforme cerca de 0,14; coordenadas entre 0,23 y 0,30.">
+</div>
+<div class="col" style="flex:0.8">
+<table>
+<tr><th>Algoritmo (|C| = 8 192)</th><th>consultas</th><th>regret</th></tr>
+<tr><td>Backtracking con poda</td><td>990</td><td><b>0</b></td></tr>
+<tr><td>Successive Halving</td><td>61 952</td><td>0,015</td></tr>
+<tr><td>Adaptativo</td><td>61 952</td><td>0,015</td></tr>
+<tr><td>UCB1</td><td>81 920</td><td>0,085</td></tr>
+<tr><td>Uniforme</td><td>81 920</td><td>0,149</td></tr>
+<tr><td>Coordenadas (n₀ = 5)</td><td>217</td><td>0,299</td></tr>
+</table>
+</div>
+</div>
+<p class="small">regret = precisión del óptimo − precisión de la elegida, sobre las n instancias. 20 semillas, sin ruido.</p>
+<aside>El backtracking con poda gana aquí porque el simulador tiene una cota superior admisible y buena: poda entre el 62 % y el 76 % de los nodos. Con el LLM real no hay esa cota, y esa es la razón para tener los métodos aproximados.</aside>
+</section>
