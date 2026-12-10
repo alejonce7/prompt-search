@@ -404,15 +404,29 @@ $n_0 = 100$ y 2 barridos sobre las 100 instancias de búsqueda (a lo sumo 7 100
 generaciones), usando solo `evaluar` del oráculo del curso, y después valida la
 configuración elegida sobre las 87 instancias de validación.
 
-<!-- TODO: completar con registro_colab.json después de correr en la T4 -->
+> **Cómo completar esta sección.** Tras correr el cuaderno en la T4, se descarga
+> `registro_colab.json`, se copia a `results/registro_colab.json` y se ejecuta
+> `python -m experiments.rellenar_seccion8`. El script rellena la tabla y el
+> párrafo de lectura de abajo con los números del JSON (entre los marcadores
+> `SECCION8:INICIO` y `SECCION8:FIN`). Mientras no exista el JSON, los valores
+> aparecen como `_pendiente_`.
+
+<!-- SECCION8:INICIO -->
 
 | Medida | Valor |
 |---|---|
-| Configuración elegida | _pendiente_ |
-| Consultas (generaciones) gastadas | _pendiente_ |
-| Precisión en búsqueda (100) | _pendiente_ |
-| Precisión en validación (87) | _pendiente_ |
-| Tiempo total en la T4 | _pendiente_ |
+| Modelo | _pendiente_ |
+| Configuración elegida (índices por ranura) | _pendiente_ |
+| Consultas del algoritmo | _pendiente_ |
+| Generaciones en GPU | _pendiente_ |
+| Evaluaciones de configuración | _pendiente_ |
+| Precisión en búsqueda (100 instancias) | _pendiente_ |
+| Precisión en validación (87 instancias) | _pendiente_ |
+| Tiempo de búsqueda en la T4 (s) | _pendiente_ |
+
+_Lectura pendiente: se genera junto con la tabla a partir de `registro_colab.json`._
+
+<!-- SECCION8:FIN -->
 
 ## 9. Conclusiones
 
