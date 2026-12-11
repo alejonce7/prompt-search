@@ -49,6 +49,12 @@ def _config_str(config: object) -> str:
     return str(config)
 
 
+def _n_busqueda(reg: dict) -> str:
+    """Instancias sobre las que se midió la precisión de búsqueda: min(N0, 100)."""
+    n0 = reg.get("N0")
+    return str(min(n0, 100)) if isinstance(n0, int) else "_pendiente_"
+
+
 def construir_bloque(reg: dict) -> str:
     """Arma el bloque Markdown (tabla + lectura) a partir del registro."""
     g = reg.get  # atajo
@@ -62,7 +68,8 @@ def construir_bloque(reg: dict) -> str:
         ("Consultas del algoritmo", str(g("consultas_algoritmo", "_pendiente_"))),
         ("Generaciones en GPU", str(g("generaciones_gpu", "_pendiente_"))),
         ("Evaluaciones de configuración", str(g("evaluaciones_config", "_pendiente_"))),
-        ("Precisión en búsqueda (100 instancias)", _pct(g("precision_busqueda"))),
+        (f"Precisión en búsqueda ({_n_busqueda(reg)} de las 100 instancias)",
+         _pct(g("precision_busqueda"))),
         (f"Precisión en validación ({g('n_validacion', 87)} instancias)",
          _pct(g("precision_validacion"))),
         ("Tiempo de búsqueda en la T4 (s)", tiempo_txt),

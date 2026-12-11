@@ -424,7 +424,7 @@ registrada abajo usó los parámetros que indica la tabla.
 | Consultas del algoritmo | 360 |
 | Generaciones en GPU | 360 |
 | Evaluaciones de configuración | 36 |
-| Precisión en búsqueda (100 instancias) | 20.0% |
+| Precisión en búsqueda (10 de las 100 instancias) | 20.0% |
 | Precisión en validación (87 instancias) | 11.5% |
 | Tiempo de búsqueda en la T4 (s) | 542.6 |
 
