@@ -6,7 +6,8 @@ Repositorio: `alejonce7/prompt-search` · Oráculo y datos del curso: `JuManoel/
 > Borrador generado a partir del código y los experimentos del repositorio. Las cifras
 > de las secciones 7 y 8 salen de `report/figuras/resumen.md` (barridos sintéticos) y de
 > `results/registro_colab.json` (corrida con el LLM real), que se regeneran con
-> `make experiments && make plots` y con el notebook `notebooks/colab_oraculo_real.ipynb`.
+> `python -m experiments.run_all && python -m experiments.plots` y con el notebook
+> `notebooks/colab_oraculo_real.ipynb`.
 
 ---
 
@@ -280,8 +281,9 @@ ranuras de tamaño 8, 4, 2 o 1 (de $|C| = 512$ a $32\,768$).
 
 ## 7. Validación experimental
 
-Reproducible con `make experiments && make plots` (semillas fijas; CSV con todos los
-parámetros en `results/`, figuras y tablas en `report/figuras/`).
+Reproducible con `python -m experiments.run_all && python -m experiments.plots`
+(semillas fijas; CSV con todos los parámetros en `results/`, figuras y tablas en
+`report/figuras/`).
 
 ### 7.1 Consultas: lo medido coincide con $T$
 
