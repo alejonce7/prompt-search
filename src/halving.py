@@ -123,9 +123,10 @@ def run(
     rng: np.random.Generator | None = None,
     *,
     n0: int = 2,
+    regla: int | None = None,
     **params: object,
 ) -> Result:
-    """Ejecuta Successive Halving.
+    """Ejecuta Successive Halving (eliminación sucesiva).
 
     Args:
         space: espacio de configuraciones.
@@ -134,62 +135,110 @@ def run(
         counter: contador de consultas (toda evaluación pasa por él).
         rng: desempata de forma reproducible entre candidatos con igual precisión.
         n0: muestra inicial de instancias en la ronda 0.
+        regla: cómo se decide qué pasa de una ronda a la siguiente (sustentación):
+
+            * ``None``: lo entregado. Se conserva la mejor mitad hasta que queda uno.
+            * ``1``: al salir de la última ronda, búsqueda local sobre la ganadora:
+              se prueba cambiar el índice de UNA ranura; si la precisión sobre las
+              ``n`` instancias sube, se acepta, hasta que ningún cambio suba.
+            * ``2``: la última ronda conserva las DOS de mayor precisión y se
+              devuelve la mejor de esas dos (medidas sobre las ``n`` instancias).
+            * ``3``: las configuraciones se parten en dos listas, la eliminación
+              corre en cada una y se devuelve la ganadora de mayor precisión.
+
+            Con ``regla`` 1, 2 o 3, ``best_acc`` es la precisión sobre las ``n``.
         **params: ignorados; uniformidad de firma.
 
     Returns:
         ``Result`` con el candidato superviviente y las métricas. ``nodes_visited``
-        cuenta las evaluaciones de candidato por ronda; ``nodes_pruned``, los
-        candidatos descartados en total.
+        cuenta las evaluaciones de candidato; ``nodes_pruned``, los descartados.
     """
     del params
     if n0 < 1:
         raise ValueError("n0 debe ser >= 1")
     if n < 1:
         raise ValueError("n debe ser >= 1")
+    if regla not in (None, 1, 2, 3):
+        raise ValueError("regla debe ser None, 1, 2 o 3")
 
     rng = rng if rng is not None else np.random.default_rng()
     inicio = time.perf_counter()
 
-    vivos: list[Config] = list(space)
-    nodos_visitados = 0
-    nodos_podados = 0
-    r = 0
     acc_por_cfg: dict[Config, float] = {}
+    nodos = {"visitados": 0, "podados": 0}
 
-    while len(vivos) > 1:
-        n_r = _n_r(r, n0, n)
-        # Precisión de cada candidato vivo sobre el prefijo 0..n_r-1.
-        puntuados: list[tuple[float, float, Config]] = []
-        for cfg in vivos:
-            acc = _accuracy(oracle, cfg, n_r)
-            acc_por_cfg[cfg] = acc  # precisión sobre el mayor n_r que vio el cfg
-            nodos_visitados += 1
-            # Clave de orden: precisión desc, desempate aleatorio reproducible.
-            puntuados.append((acc, float(rng.random()), cfg))
+    def eliminar(vivos: list[Config], quedan: int = 1) -> list[Config]:
+        """Rondas de eliminación hasta que queden ``quedan`` candidatos."""
+        r = 0
+        while len(vivos) > quedan:
+            n_r = _n_r(r, n0, n)
+            # Precisión de cada candidato vivo sobre el prefijo 0..n_r-1.
+            puntuados: list[tuple[float, float, Config]] = []
+            for cfg in vivos:
+                acc = _accuracy(oracle, cfg, n_r)
+                acc_por_cfg[cfg] = acc  # precisión sobre el mayor n_r que vio el cfg
+                nodos["visitados"] += 1
+                # Clave de orden: precisión desc, desempate aleatorio reproducible.
+                puntuados.append((acc, float(rng.random()), cfg))
+            # Conservar la mejor mitad (techo), nunca menos de ``quedan``.
+            puntuados.sort(key=lambda t: (t[0], t[1]), reverse=True)
+            conservar = max(quedan, math.ceil(len(vivos) / 2))
+            nodos["podados"] += len(vivos) - conservar
+            vivos = [cfg for _, _, cfg in puntuados[:conservar]]
+            r += 1
+        return vivos
 
-        # Conservar la mejor mitad (techo). Mayor precisión primero.
-        puntuados.sort(key=lambda t: (t[0], t[1]), reverse=True)
-        conservar = math.ceil(len(vivos) / 2)
-        nodos_podados += len(vivos) - conservar
-        vivos = [cfg for _, _, cfg in puntuados[:conservar]]
-        r += 1
+    def precision_n(cfg: Config) -> float:
+        nodos["visitados"] += 1
+        return _accuracy(oracle, cfg, n)
 
-    best_cfg = vivos[0]
-    # El ganador reporta la precisión que ya midió en su última ronda (sobre el
-    # mayor n_r que llegó a ver). No se gastan consultas extra: así el conteo real
-    # coincide exactamente con net_queries_formula (sección 8 + fórmula del enunciado).
-    if best_cfg in acc_por_cfg:
-        best_acc = acc_por_cfg[best_cfg]
-    else:
-        # Caso |C| == 1: no hubo rondas; medir sobre n.
-        best_acc = _accuracy(oracle, best_cfg, n)
+    if regla is None:
+        best_cfg = eliminar(list(space))[0]
+        # El ganador reporta la precisión que ya midió en su última ronda. No se
+        # gastan consultas extra: el conteo coincide con net_queries_formula.
+        if best_cfg in acc_por_cfg:
+            best_acc = acc_por_cfg[best_cfg]
+        else:
+            # Caso |C| == 1: no hubo rondas; medir sobre n.
+            best_acc = _accuracy(oracle, best_cfg, n)
+
+    elif regla == 1:
+        best_cfg = eliminar(list(space))[0]
+        best_acc = precision_n(best_cfg)
+        mejoro = True
+        while mejoro:
+            mejoro = False
+            for s, k_s in enumerate(space.sizes):
+                for k in range(k_s):
+                    if k == best_cfg[s]:
+                        continue
+                    vecino = best_cfg[:s] + (k,) + best_cfg[s + 1:]
+                    acc = precision_n(vecino)
+                    if acc > best_acc:
+                        best_cfg, best_acc = vecino, acc
+                        mejoro = True
+
+    elif regla == 2:
+        finalistas = eliminar(list(space), quedan=2)
+        medidas = [(precision_n(cfg), cfg) for cfg in finalistas]
+        # Empate: gana la que quedó primera en la última ronda (max es estable).
+        best_acc, best_cfg = max(medidas, key=lambda t: t[0])
+
+    else:  # regla == 3
+        todos = list(space)
+        mitad = len(todos) // 2
+        listas = [lista for lista in (todos[:mitad], todos[mitad:]) if lista]
+        ganadores = [eliminar(lista)[0] for lista in listas]
+        medidas = [(precision_n(cfg), cfg) for cfg in ganadores]
+        best_acc, best_cfg = max(medidas, key=lambda t: t[0])
+
     elapsed = time.perf_counter() - inicio
 
     return Result(
         best_config=best_cfg,
         best_acc=best_acc,
         queries=counter.queries,
-        nodes_visited=nodos_visitados,
-        nodes_pruned=nodos_podados,
+        nodes_visited=nodos["visitados"],
+        nodes_pruned=nodos["podados"],
         elapsed_s=elapsed,
     )
