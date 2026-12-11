@@ -99,3 +99,53 @@ def test_parametros_invalidos():
         run(sim.space, sim, n=5, counter=sim.counter, n0=0)
     with pytest.raises(ValueError):
         queries_formula(0, n=5, n0=2)
+
+
+# --- Sustentación: parámetro ``regla`` -------------------------------------
+
+def _sim_regla(seed: int = 0):
+    from src.simulator_dano import DamageSimulator
+
+    space = Space((4, 4, 2, 2, 2))
+    counter = QueryCounter()
+    sim = DamageSimulator(space=space, n=40, rng=np.random.default_rng(seed),
+                          counter=counter, noise_p=0.05)
+    return space, sim, counter
+
+
+def _acc_n(sim, cfg, n=40):
+    return sum(sim.evaluate(cfg, i) for i in range(n)) / n
+
+
+def test_regla_invalida():
+    space, sim, counter = _sim_regla()
+    with pytest.raises(ValueError):
+        run(space, sim, n=40, counter=counter, regla=4)
+
+
+def test_regla_1_devuelve_optimo_local_y_no_empeora():
+    space, sim, counter = _sim_regla()
+    base = run(space, sim, n=40, counter=counter, rng=np.random.default_rng(0))
+    res = run(space, sim, n=40, counter=counter, rng=np.random.default_rng(0), regla=1)
+    assert res.best_acc == pytest.approx(_acc_n(sim, res.best_config))
+    assert res.best_acc >= _acc_n(sim, base.best_config)
+    for s, k_s in enumerate(space.sizes):  # ningún cambio de una ranura sube
+        for k in range(k_s):
+            vecino = res.best_config[:s] + (k,) + res.best_config[s + 1:]
+            assert _acc_n(sim, vecino) <= res.best_acc
+
+
+def test_regla_2_devuelve_la_mejor_de_las_dos_finalistas():
+    space, sim, counter = _sim_regla(1)
+    res = run(space, sim, n=40, counter=counter, rng=np.random.default_rng(0), regla=2)
+    assert res.best_config in space
+    assert res.best_acc == pytest.approx(_acc_n(sim, res.best_config))
+
+
+def test_regla_3_corre_en_dos_listas_y_devuelve_la_mejor():
+    space, sim, counter = _sim_regla(2)
+    res = run(space, sim, n=40, counter=counter, rng=np.random.default_rng(0), regla=3)
+    assert res.best_config in space
+    assert res.best_acc == pytest.approx(_acc_n(sim, res.best_config))
+    # Cada lista elimina hasta 1: se descartan |C| - 2 candidatos en total.
+    assert res.nodes_pruned == space.size - 2
