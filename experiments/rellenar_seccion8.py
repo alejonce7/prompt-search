@@ -86,10 +86,20 @@ def construir_bloque(reg: dict) -> str:
         )
         partes.append(
             f"El descenso de coordenadas con $n_0 = {n0}$ eligió una configuración con "
-            f"{_pct(pb)} en búsqueda y {_pct(pv)} en validación: la precisión {tendencia} "
-            f"al pasar a instancias no vistas, señal de que no hubo sobreajuste al conjunto "
-            f"de búsqueda."
+            f"{_pct(pb)} en búsqueda y {_pct(pv)} en validación; la precisión {tendencia} "
+            f"al pasar a instancias no vistas."
         )
+        # Con n0 pequeño y calificación todo-o-nada, muchas evaluaciones empatan en
+        # 0.0 y el descenso elige casi a ciegas: hay que decirlo en vez de leer la
+        # baja precisión como un éxito.
+        if isinstance(n0, (int, float)) and n0 < 50 and pb < 0.5:
+            partes.append(
+                f"La precisión es baja porque con $n_0 = {n0}$ instancias por evaluación "
+                f"y la calificación todo-o-nada casi todas las configuraciones empatan en "
+                f"0.0 y el descenso apenas distingue entre ellas (lo mismo que muestra la "
+                f"sección 7.4 del simulador); una corrida con $n_0 = 100$ reduciría el "
+                f"regret a costa de ~7 100 generaciones."
+            )
     if isinstance(cons, (int, float)) and isinstance(gpu, (int, float)):
         partes.append(
             f"Costó {cons} consultas del algoritmo y {gpu} generaciones en la GPU, muy por "

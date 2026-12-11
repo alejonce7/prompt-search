@@ -399,10 +399,12 @@ el LLM real.
 
 ## 8. Corrida con el LLM real (Colab)
 
-El cuaderno `notebooks/colab_oraculo_real.ipynb` corre el descenso de coordenadas con
-$n_0 = 100$ y 2 barridos sobre las 100 instancias de búsqueda (a lo sumo 7 100
-generaciones), usando solo `evaluar` del oráculo del curso, y después valida la
-configuración elegida sobre las 87 instancias de validación.
+El cuaderno `notebooks/colab_oraculo_real.ipynb` corre el descenso de coordenadas
+sobre las 100 instancias de búsqueda (usando solo `evaluar` del oráculo del curso) y
+después valida la configuración elegida sobre las 87 de validación. Los parámetros
+($n_0$, número de barridos) son ajustables: subirlos mejora la calidad a costa de más
+generaciones en la GPU (hasta ~7 100 con $n_0 = 100$ y 2 barridos). La corrida
+registrada abajo usó los parámetros que indica la tabla.
 
 > **Cómo completar esta sección.** Tras correr el cuaderno en la T4, se descarga
 > `registro_colab.json`, se copia a `results/registro_colab.json` y se ejecuta
@@ -415,16 +417,16 @@ configuración elegida sobre las 87 instancias de validación.
 
 | Medida | Valor |
 |---|---|
-| Modelo | _pendiente_ |
-| Configuración elegida (índices por ranura) | _pendiente_ |
-| Consultas del algoritmo | _pendiente_ |
-| Generaciones en GPU | _pendiente_ |
-| Evaluaciones de configuración | _pendiente_ |
-| Precisión en búsqueda (100 instancias) | _pendiente_ |
-| Precisión en validación (87 instancias) | _pendiente_ |
-| Tiempo de búsqueda en la T4 (s) | _pendiente_ |
+| Modelo | Qwen/Qwen3-1.7B |
+| Configuración elegida (índices por ranura) | rol=3, estrategia=5, formato=4, estilo=2, cierre=0, temperatura=0.0 |
+| Consultas del algoritmo | 360 |
+| Generaciones en GPU | 360 |
+| Evaluaciones de configuración | 36 |
+| Precisión en búsqueda (100 instancias) | 20.0% |
+| Precisión en validación (87 instancias) | 11.5% |
+| Tiempo de búsqueda en la T4 (s) | 542.6 |
 
-_Lectura pendiente: se genera junto con la tabla a partir de `registro_colab.json`._
+El descenso de coordenadas con $n_0 = 10$ eligió una configuración con 20.0% en búsqueda y 11.5% en validación; la precisión baja al pasar a instancias no vistas. La precisión es baja porque con $n_0 = 10$ instancias por evaluación y la calificación todo-o-nada casi todas las configuraciones empatan en 0.0 y el descenso apenas distingue entre ellas (lo mismo que muestra la sección 7.4 del simulador); una corrida con $n_0 = 100$ reduciría el regret a costa de ~7 100 generaciones. Costó 360 consultas del algoritmo y 360 generaciones en la GPU, muy por debajo de las 3276800 de la fuerza bruta, confirmando que contar consultas es la medida que importa cuando cada una es una generación en la T4.
 
 <!-- SECCION8:FIN -->
 
