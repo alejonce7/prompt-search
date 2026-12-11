@@ -1,24 +1,23 @@
 <section id="colab" class="dark">
-<p class="eyebrow">CON EL LLM REAL</p>
+<p class="eyebrow">CON EL LLM REAL · QWEN3-1.7B EN UNA T4</p>
 <h2>Colab: descenso de coordenadas sobre el oráculo del curso</h2>
 <div class="row">
 <div class="col">
-<p class="step">• Cuaderno <b>notebooks/colab_oraculo_real.ipynb</b>, GPU T4.</p>
-<p class="step">• Usa solo <b>evaluar</b> del oráculo; nunca la respuesta guardada.</p>
-<p class="step">• n₀ = 100 instancias de búsqueda, 2 barridos: <b>≤ 7 100</b> generaciones.</p>
-<p class="step">• Valida la configuración elegida en las <b>87</b> instancias de validación.</p>
-<p class="step">• Descarga <b>registro_colab.json</b> con todo lo medido.</p>
+<p class="step">• Cuaderno <b>notebooks/colab_oraculo_real.ipynb</b>; usa solo <b>evaluar</b> del oráculo.</p>
+<p class="step">• Corrida registrada: <b>n₀ = 10</b>, 1 barrido, semilla 0.</p>
+<p class="step">• <b>360</b> generaciones en GPU, igual a las consultas que cuenta el algoritmo: el 0,01 % de las 3 276 800 de la fuerza bruta.</p>
+<p class="step">• Con 10 instancias y calificación todo-o-nada casi todo empata en 0,0: el mismo problema que el simulador muestra con n₀ pequeño.</p>
 </div>
 <div class="col" style="flex:0.9">
 <table>
 <tr><th>Medida</th><th>Valor</th></tr>
-<tr><td>Configuración elegida</td><td>[pendiente]</td></tr>
-<tr><td>Generaciones gastadas</td><td>[pendiente]</td></tr>
-<tr><td>Precisión búsqueda (100)</td><td>[pendiente]</td></tr>
-<tr><td>Precisión validación (87)</td><td>[pendiente]</td></tr>
-<tr><td>Tiempo en la T4</td><td>[pendiente]</td></tr>
+<tr><td>Configuración elegida</td><td>rol 3 · estrategia 5 · formato 4 · estilo 2 · cierre 0 · T = 0,0</td></tr>
+<tr><td>Generaciones gastadas</td><td>360</td></tr>
+<tr><td>Precisión búsqueda (10 instancias)</td><td>20,0 %</td></tr>
+<tr><td>Precisión validación (87)</td><td>11,5 %</td></tr>
+<tr><td>Tiempo en la T4</td><td>543 s (≈ 9 min)</td></tr>
 </table>
 </div>
 </div>
-<aside>Llenar con registro_colab.json después de correr el cuaderno. Si la precisión en validación es parecida a la de búsqueda, la configuración generaliza; si cae mucho, se sobreajustó a las 100 instancias.</aside>
+<aside>La caída de 20 % a 11,5 % muestra que con 10 instancias la elección se sobreajusta. Con n₀ = 100 y 2 barridos serían hasta 7 100 generaciones (unas 2 horas); en el simulador eso baja el regret de 0,34 a 0,04.</aside>
 </section>
