@@ -1,0 +1,8 @@
+Integrante: Alejandro Ospina Parra
+Variante: Búsqueda local (descenso de coordenadas)
+Regla: 2
+Modo: simulador · espacio completo 32768 configs
+Configuración elegida: {'rol': 6, 'estrategia': 4, 'formato': 1, 'estilo': 3, 'cierre': 2, 'temperatura': 0.0}
+Precisión sobre las 100 instancias de búsqueda: 25.0%
+Consultas: 334 · candidatas evaluadas: 38
+Semilla: 0 · n0: 2 · tiempo: 0.02 s
