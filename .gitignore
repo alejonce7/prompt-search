@@ -11,3 +11,6 @@ report/*.log
 report/*.out
 report/*.synctex.gz
 report/*.html
+
+# Caché del oráculo del curso: no se versiona (se guarda en Drive o en /content).
+cache_oraculo.json
