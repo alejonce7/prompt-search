@@ -6,7 +6,8 @@ Repositorio: `alejonce7/prompt-search` · Oráculo y datos del curso: `JuManoel/
 > Borrador generado a partir del código y los experimentos del repositorio. Las cifras
 > de las secciones 7 y 8 salen de `report/figuras/resumen.md` (barridos sintéticos) y de
 > `results/registro_colab.json` (corrida con el LLM real), que se regeneran con
-> `make experiments && make plots` y con el notebook `notebooks/colab_oraculo_real.ipynb`.
+> `python -m experiments.run_all && python -m experiments.plots` y con el notebook
+> `notebooks/colab_oraculo_real.ipynb`.
 
 ---
 
@@ -280,8 +281,9 @@ ranuras de tamaño 8, 4, 2 o 1 (de $|C| = 512$ a $32\,768$).
 
 ## 7. Validación experimental
 
-Reproducible con `make experiments && make plots` (semillas fijas; CSV con todos los
-parámetros en `results/`, figuras y tablas en `report/figuras/`).
+Reproducible con `python -m experiments.run_all && python -m experiments.plots`
+(semillas fijas; CSV con todos los parámetros en `results/`, figuras y tablas en
+`report/figuras/`).
 
 ### 7.1 Consultas: lo medido coincide con $T$
 
@@ -399,20 +401,36 @@ el LLM real.
 
 ## 8. Corrida con el LLM real (Colab)
 
-El cuaderno `notebooks/colab_oraculo_real.ipynb` corre el descenso de coordenadas con
-$n_0 = 100$ y 2 barridos sobre las 100 instancias de búsqueda (a lo sumo 7 100
-generaciones), usando solo `evaluar` del oráculo del curso, y después valida la
-configuración elegida sobre las 87 instancias de validación.
+El cuaderno `notebooks/colab_oraculo_real.ipynb` corre el descenso de coordenadas
+sobre las 100 instancias de búsqueda (usando solo `evaluar` del oráculo del curso) y
+después valida la configuración elegida sobre las 87 de validación. Los parámetros
+($n_0$, número de barridos) son ajustables: subirlos mejora la calidad a costa de más
+generaciones en la GPU (hasta ~7 100 con $n_0 = 100$ y 2 barridos). La corrida
+registrada abajo usó los parámetros que indica la tabla.
 
-<!-- TODO: completar con registro_colab.json después de correr en la T4 -->
+> **Cómo completar esta sección.** Tras correr el cuaderno en la T4, se descarga
+> `registro_colab.json`, se copia a `results/registro_colab.json` y se ejecuta
+> `python -m experiments.rellenar_seccion8`. El script rellena la tabla y el
+> párrafo de lectura de abajo con los números del JSON (entre los marcadores
+> `SECCION8:INICIO` y `SECCION8:FIN`). Mientras no exista el JSON, los valores
+> aparecen como `_pendiente_`.
+
+<!-- SECCION8:INICIO -->
 
 | Medida | Valor |
 |---|---|
-| Configuración elegida | _pendiente_ |
-| Consultas (generaciones) gastadas | _pendiente_ |
-| Precisión en búsqueda (100) | _pendiente_ |
-| Precisión en validación (87) | _pendiente_ |
-| Tiempo total en la T4 | _pendiente_ |
+| Modelo | Qwen/Qwen3-1.7B |
+| Configuración elegida (índices por ranura) | rol=3, estrategia=5, formato=4, estilo=2, cierre=0, temperatura=0.0 |
+| Consultas del algoritmo | 360 |
+| Generaciones en GPU | 360 |
+| Evaluaciones de configuración | 36 |
+| Precisión en búsqueda (100 instancias) | 20.0% |
+| Precisión en validación (87 instancias) | 11.5% |
+| Tiempo de búsqueda en la T4 (s) | 542.6 |
+
+El descenso de coordenadas con $n_0 = 10$ eligió una configuración con 20.0% en búsqueda y 11.5% en validación; la precisión baja al pasar a instancias no vistas. La precisión es baja porque con $n_0 = 10$ instancias por evaluación y la calificación todo-o-nada casi todas las configuraciones empatan en 0.0 y el descenso apenas distingue entre ellas (lo mismo que muestra la sección 7.4 del simulador); una corrida con $n_0 = 100$ reduciría el regret a costa de ~7 100 generaciones. Costó 360 consultas del algoritmo y 360 generaciones en la GPU, muy por debajo de las 3276800 de la fuerza bruta, confirmando que contar consultas es la medida que importa cuando cada una es una generación en la T4.
+
+<!-- SECCION8:FIN -->
 
 ## 9. Conclusiones
 
