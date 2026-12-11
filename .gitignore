@@ -11,3 +11,6 @@ report/*.log
 report/*.out
 report/*.synctex.gz
 report/*.html
+
+# Caché del oráculo: va en Drive, no en el repo (sustentación, sección 5)
+cache_oraculo.json

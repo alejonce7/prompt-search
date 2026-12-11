@@ -119,3 +119,45 @@ class OraculoReal:
             if oks:
                 out.append(sum(oks) / len(oks))
         return out
+
+
+class OraculoSubespacio:
+    """Restringe cualquier ``Oracle`` a unas pocas opciones por ranura.
+
+    Con el LLM real, recorrer las 32 768 configuraciones cuesta decenas de horas de
+    GPU. Esta clase deja correr los MISMOS algoritmos, sin cambiarles una línea,
+    sobre un subespacio: en la ranura ``s`` solo se usan los índices reales
+    ``opciones[s]``. El algoritmo ve un ``Space`` chico con índices locales
+    ``0 .. len(opciones[s]) - 1`` y aquí se traducen a los índices reales.
+
+    Args:
+        base: oráculo de verdad (``OraculoReal`` o un simulador).
+        opciones: por ranura, la lista de índices reales permitidos.
+    """
+
+    def __init__(self, base: Any, opciones: Sequence[Sequence[int]]) -> None:
+        if not opciones or any(len(o) < 1 for o in opciones):
+            raise ValueError("Cada ranura necesita al menos una opción")
+        self.base = base
+        self.opciones = [list(o) for o in opciones]
+
+    @property
+    def sizes(self) -> tuple[int, ...]:
+        """Tamaños del subespacio, para construir ``Space(sizes)``."""
+        return tuple(len(o) for o in self.opciones)
+
+    def a_real(self, cfg: Config) -> Config:
+        """Índices locales del subespacio -> índices reales del catálogo."""
+        return tuple(self.opciones[s][x] for s, x in enumerate(cfg))
+
+    def evaluate(self, cfg: Config, instance: int) -> bool:
+        return self.base.evaluate(self.a_real(cfg), instance)
+
+
+def subespacio_aleatorio(
+    rng: Any, sizes: Sequence[int], por_ranura: int
+) -> list[list[int]]:
+    """Escoge al azar ``por_ranura`` índices reales distintos en cada ranura
+    (ordenados). Con ``rng`` fijo la muestra es reproducible."""
+    return [sorted(int(x) for x in rng.choice(k, size=min(por_ranura, k), replace=False))
+            for k in sizes]

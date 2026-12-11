@@ -99,3 +99,25 @@ def test_historial_en_orden_de_prueba():
         for i in range(10):
             o.evaluate(cfg, i)
     assert o.historial(10) == [1.0, 0.0]
+
+
+def test_subespacio_traduce_indices_y_cuenta_en_el_oraculo_base():
+    import numpy as np
+
+    from src.counters import QueryCounter
+    from src.oraculo_real import OraculoSubespacio, subespacio_aleatorio
+    from src.simulator_dano import DamageSimulator
+    from src.space import REAL_SIZES, Space
+
+    counter = QueryCounter()
+    sim = DamageSimulator(space=Space(REAL_SIZES), n=10, rng=np.random.default_rng(0),
+                          counter=counter, noise_p=0.0)
+    opciones = subespacio_aleatorio(np.random.default_rng(1), REAL_SIZES, 2)
+    sub = OraculoSubespacio(sim, opciones)
+    assert sub.sizes == (2, 2, 2, 2, 2)
+    assert all(len(set(o)) == 2 and all(0 <= x < 8 for x in o) for o in opciones)
+    cfg = (1, 0, 1, 0, 1)
+    real = sub.a_real(cfg)
+    assert real == tuple(opciones[s][x] for s, x in enumerate(cfg))
+    assert sub.evaluate(cfg, 3) == sim.evaluate(real, 3)
+    assert counter.queries >= 1
